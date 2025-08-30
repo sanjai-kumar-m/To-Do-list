@@ -1,0 +1,77 @@
+/*** FlowList - attractive minimal styles ***/
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa6b2;
+  --accent:#7c5cff;
+  --accent-2:#ff7a66;
+  --glass: rgba(255,255,255,0.04);
+  --success:#4ade80;
+  --danger:#ff6b6b;
+  --radius:14px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg,#071226 0%, #071322 50%, #051014 100%);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+}
+
+.app{max-width:1100px;margin:28px auto;padding:22px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+
+/* header */
+.app-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.logo{font-weight:700;letter-spacing:0.6px;font-size:20px}
+.logo span{color:var(--accent)}
+.header-controls{display:flex;gap:10px;align-items:center}
+.header-controls input{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:10px 12px;border-radius:10px;color:var(--muted);min-width:220px}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;padding:10px 14px;border-radius:10px;color:#071226;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(124,92,255,0.12)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px 10px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+/* create panel */
+.create-panel{margin:18px 0;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.row{display:flex;gap:12px;margin-bottom:12px}
+.row input, .row select, textarea{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--muted);outline:none}
+textarea{resize:vertical}
+
+/* board */
+.board{display:flex;gap:18px;margin-top:12px}
+.sidebar{width:260px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)}
+.tasks-wrap{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+
+.stats h3{margin:0 0 8px 0;font-size:14px;color:var(--muted)}
+.progress-wrap{height:12px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden}
+.progress{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width 400ms ease}
+
+.stat-text{font-size:13px;color:var(--muted);margin-top:8px}
+
+.filters h4, .tips h4{color:var(--muted);margin-bottom:8px}
+.filters select{width:100%;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+/* task card */
+.task{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.03);cursor:grab;transition:transform .15s ease, box-shadow .15s ease}
+.task:active{cursor:grabbing}
+.task-left{display:flex;align-items:flex-start;gap:10px}
+.chk{width:18px;height:18px;margin-top:4px}
+.meta h3{margin:0;font-size:15px}
+.task-tags{color:var(--muted);font-size:12px;margin-top:6px}
+
+/* right */
+.task-right{display:flex;align-items:center;gap:8px}
+.task-due{font-size:13px;color:var(--muted)}
+.task-priority{padding:6px 8px;border-radius:8px;font-weight:600;font-size:12px}
+.task-priority.low{background:rgba(255,255,255,0.03);color:var(--muted)}
+.task-priority.medium{background:rgba(124,92,255,0.08);color:var(--accent)}
+.task-priority.high{background:rgba(255,122,102,0.08);color:var(--accent-2)}
+
+.edit,.del{background:transparent;border:0;font-size:15px;cursor:pointer;color:var(--muted)}
+
+/* small */
+.hidden{display:none}
+.app-footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:18px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);font-size:13px}
+
+/* responsive */
+@media (max-width:900px){.board{flex-direction:column}.sidebar{width:100%}}

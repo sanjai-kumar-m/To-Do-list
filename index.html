@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FlowList — Creative To‑Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="logo">Flow<span>List</span></div>
+      <div class="header-controls">
+        <input id="search" placeholder="Search tasks or tags..." />
+        <button id="addBtn" class="btn-primary">+ New Task</button>
+      </div>
+    </header>
+
+    <section class="create-panel hidden" id="createPanel">
+      <form id="taskForm">
+        <div class="row">
+          <input id="title" required placeholder="Task title (eg. Finish report)" />
+          <input id="due" type="date" title="Due date" />
+        </div>
+        <div class="row">
+          <select id="priority" title="Priority">
+            <option value="low">Low priority</option>
+            <option value="medium" selected>Medium priority</option>
+            <option value="high">High priority</option>
+          </select>
+          <input id="tags" placeholder="Tags (comma separated: study,work)" />
+        </div>
+        <textarea id="notes" rows="3" placeholder="Notes (optional)"></textarea>
+        <div class="row actions">
+          <button type="submit" class="btn-primary">Add Task</button>
+          <button type="button" id="cancel" class="btn-ghost">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="board">
+      <aside class="sidebar">
+        <div class="stats">
+          <h3>Progress</h3>
+          <div class="progress-wrap"><div id="progressBar" class="progress"></div></div>
+          <div class="stat-text"><span id="doneCount">0</span> / <span id="totalCount">0</span> completed</div>
+        </div>
+        <div class="filters">
+          <h4>Filters</h4>
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="active">Active</option>
+            <option value="completed">Completed</option>
+            <option value="today">Due Today</option>
+          </select>
+          <h4>Sort</h4>
+          <select id="sort">
+            <option value="created">Recently Added</option>
+            <option value="due">Due Date</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
+        <div class="tips">
+          <h4>Quick Tips</h4>
+          <ul>
+            <li>Use tags to group similar tasks.</li>
+            <li>Drag tasks to reorder.</li>
+            <li>Double-click a task to edit.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="tasks-wrap" id="tasksWrap" aria-live="polite">
+        <!-- task lists will be injected here -->
+      </section>
+    </section>
+
+    <footer class="app-footer">
+      <div>Made with ♥ — FlowList</div>
+      <div class="footer-links">
+        <button id="exportBtn" class="btn-ghost">Export JSON</button>
+        <button id="importBtn" class="btn-ghost">Import</button>
+        <input id="fileInput" type="file" accept=".json" class="hidden" />
+      </div>
+    </footer>
+  </main>
+
+  <template id="taskTemplate">
+    <article class="task" draggable="true">
+      <div class="task-left">
+        <input type="checkbox" class="chk" />
+        <div class="meta">
+          <h3 class="task-title"></h3>
+          <div class="task-tags"></div>
+        </div>
+      </div>
+      <div class="task-right">
+        <div class="task-due"></div>
+        <div class="task-priority"></div>
+        <button class="edit">✎</button>
+        <button class="del">🗑</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
